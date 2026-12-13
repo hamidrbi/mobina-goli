@@ -1,5 +1,5 @@
-:HL["/mobina-goli/_next/static/chunks/3j8lr3_5532_r.css","style"]
+:HL["/mobina-goli/_next/static/chunks/32my1q40kg8fd.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"c","k":"article/filler","s":[]},"h":96,"c":"$Q2"}]]
-0:{"b":"GTq3yOCxTffwwbwExdi7v","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ulRvG4Tnn4i-BSxMjVYNs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
