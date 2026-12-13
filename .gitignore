@@ -6,3 +6,6 @@ next-env.d.ts
 *.tsbuildinfo
 test-results/
 playwright-report/
+qa/public-visual/
+qa/public-screenshots/
+qa/edge-screenshots/

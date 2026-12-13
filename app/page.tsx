@@ -8,22 +8,20 @@ import {
   Sparkles,
 } from "lucide-react";
 import { faq, img, info, services, studios, topics, url } from "../lib/content";
-import { Motion } from "../components/motion";
 export const metadata = { alternates: { canonical: "/mobina-goli/" } };
 const jump = (id: string) => url("/" + id + "/");
 export default function Home() {
   return (
     <>
-      <Motion />
       <section className="hero">
-        <img
+        <picture className="hero-media"><source media="(max-width: 700px)" srcSet={url("/images/hero-mobile.avif")} type="image/avif"/><source srcSet={url("/images/hero-desktop.avif")} type="image/avif"/><img
           className="hero-photo"
           src={img("hero")}
           srcSet={img("hero-small") + " 850w, " + img("hero") + " 1536w"}
           sizes="100vw"
           alt="تصویر مفهومی مراقبت پوست در نور طبیعی"
           fetchPriority="high"
-        />
+        /></picture>
         <div className="hero-wash" />
         <div className="wrap hero-frame">
           <div className="hero-copy">

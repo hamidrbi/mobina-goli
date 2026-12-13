@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/vazirmatn";
-import "@fontsource/cormorant-garamond/500.css";
+import "./fonts.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
 import "./style.css";
 import { Shell } from "../components/shell";
 import { url } from "../lib/content";

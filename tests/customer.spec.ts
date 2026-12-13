@@ -2,13 +2,13 @@ import sharp from "sharp";
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
-test.beforeAll(() => mkdir("qa/screenshots", { recursive: true }));
+test.beforeAll(() => mkdir((process.env.QA_SCREENSHOTS || "qa/screenshots"), { recursive: true }));
 const shot = async (page: Page, name: string, fullPage = true) => {
   await page.evaluate(async () => {
     await document.fonts.ready;
     window.scrollTo({ top: 0, behavior: "instant" });
   });
-  await page.screenshot({ path: "qa/screenshots/" + name + ".png", fullPage });
+  await page.screenshot({ path: (process.env.QA_SCREENSHOTS || "qa/screenshots") + "/" + name + ".png", fullPage });
 };
 async function book(page: Page) {
   await expect(
