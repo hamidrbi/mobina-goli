@@ -656,7 +656,8 @@ const groups = ["بافت طبیعی پوست", "محصولات مراقبتی",
 export function Gallery() {
   const [group, setGroup] = useState(0),
     [active, setActive] = useState(0),
-    [zoom, setZoom] = useState(false);
+    [zoom, setZoom] = useState(false),
+    [expanded, setExpanded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -679,15 +680,24 @@ export function Gallery() {
             onClick={() => {
               setActive(i);
               setZoom(false);
+              setExpanded(false);
               dialog.current?.showModal();
             }}
             aria-label={"مشاهدهٔ تصویر " + (i + 1).toLocaleString("fa-IR")}
           >
-            <img src={img("tile-" + i)} loading="lazy" alt={groups[group]} />
+            <img
+              src={img("tile-" + i)}
+              loading={i % 16 < 4 ? "eager" : "lazy"}
+              alt={groups[group]}
+            />
           </button>
         ))}
       </div>
-      <dialog ref={dialog} aria-label="نمای تصویر آموزشی">
+      <dialog
+        ref={dialog}
+        aria-label="نمای تصویر آموزشی"
+        className={expanded ? "gallery-expanded" : undefined}
+      >
         <button
           className="close icon-btn"
           aria-label="بستن"
@@ -709,6 +719,13 @@ export function Gallery() {
           onClick={() => setZoom(!zoom)}
         >
           بزرگ‌نمایی
+        </button>
+        <button
+          className="button outline"
+          aria-pressed={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          نمای تمام‌صفحه
         </button>
       </dialog>
     </>

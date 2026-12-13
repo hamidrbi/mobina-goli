@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 import { existsSync } from "node:fs";
-const chrome = process.env.QA_EDGE ? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" : "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const chrome = process.env.QA_EDGE
+  ? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+  : "C:/Program Files/Google/Chrome/Application/chrome.exe";
 export default defineConfig({
   testDir: "tests",
   testMatch: "**/*.spec.ts",

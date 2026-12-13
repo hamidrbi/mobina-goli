@@ -58,7 +58,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </a>
             <button
               className="icon-btn menu-btn"
-              aria-label="باز کردن منو" data-menu-open aria-controls="site-menu"
+              aria-label="باز کردن منو"
+              data-menu-open
+              aria-controls="site-menu"
               onClick={() => ref.current?.showModal()}
             >
               <Menu size={23} />
@@ -69,7 +71,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <dialog id="site-menu" ref={ref} aria-label="منو">
         <button
           className="close icon-btn"
-          aria-label="بستن" data-menu-close
+          aria-label="بستن"
+          data-menu-close
           onClick={() => ref.current?.close()}
         >
           <X />

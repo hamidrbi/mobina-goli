@@ -14,14 +14,22 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <picture className="hero-media"><source media="(max-width: 700px)" srcSet={url("/images/hero-mobile.avif")} type="image/avif"/><source srcSet={url("/images/hero-desktop.avif")} type="image/avif"/><img
-          className="hero-photo"
-          src={img("hero")}
-          srcSet={img("hero-small") + " 850w, " + img("hero") + " 1536w"}
-          sizes="100vw"
-          alt="تصویر مفهومی مراقبت پوست در نور طبیعی"
-          fetchPriority="high"
-        /></picture>
+        <picture className="hero-media">
+          <source
+            media="(max-width: 700px)"
+            srcSet={url("/images/hero-mobile.avif")}
+            type="image/avif"
+          />
+          <source srcSet={url("/images/hero-desktop.avif")} type="image/avif" />
+          <img
+            className="hero-photo"
+            src={img("hero")}
+            srcSet={img("hero-small") + " 850w, " + img("hero") + " 1536w"}
+            sizes="100vw"
+            alt="تصویر مفهومی مراقبت پوست در نور طبیعی"
+            fetchPriority="high"
+          />
+        </picture>
         <div className="hero-wash" />
         <div className="wrap hero-frame">
           <div className="hero-copy">
