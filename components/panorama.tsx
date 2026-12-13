@@ -1,8 +1,8 @@
 "use client";
-import { Component, Suspense, useEffect, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, useTexture } from "@react-three/drei";
-import { SRGBColorSpace } from "three";
+import { BackSide, SRGBColorSpace } from "three";
 import { img } from "../lib/content";
 
 class Boundary extends Component<
@@ -31,20 +31,25 @@ function Space({
 }) {
   const texture = useTexture(img("panorama-" + room));
   const { gl, invalidate } = useThree();
+  const colorMap = useMemo(() => {
+    const map = texture.clone();
+    map.colorSpace = SRGBColorSpace;
+    map.needsUpdate = true;
+    return map;
+  }, [texture]);
   useEffect(() => {
-    texture.colorSpace = SRGBColorSpace;
-    texture.needsUpdate = true;
     invalidate();
-  }, [texture, invalidate]);
+    return () => colorMap.dispose();
+  }, [colorMap, invalidate]);
   useEffect(() => {
     const canvas = gl.domElement;
     canvas.addEventListener("webglcontextlost", fallback);
     return () => canvas.removeEventListener("webglcontextlost", fallback);
   }, [gl, fallback]);
   return (
-    <mesh scale={[-1, 1, 1]} rotation={[0, ((angle - 50) * Math.PI) / 50, 0]}>
+    <mesh rotation={[0, ((angle - 50) * Math.PI) / 50, 0]}>
       <sphereGeometry args={[26, 56, 36]} />
-      <meshBasicMaterial map={texture} toneMapped={false} />
+      <meshBasicMaterial map={colorMap} side={BackSide} toneMapped={false} />
     </mesh>
   );
 }
