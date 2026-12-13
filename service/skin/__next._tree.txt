@@ -1,0 +1,6 @@
+:HL["/mobina-goli/_next/static/chunks/3j8lr3_5532_r.css","style"]
+:HC["/",""]
+:HL["/mobina-goli/images/tile-16.webp","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"slug","t":"c","k":"service/skin","s":[]},"h":96,"c":"$Q2"}]]
+0:{"b":"GTq3yOCxTffwwbwExdi7v","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
