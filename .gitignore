@@ -9,3 +9,8 @@ playwright-report/
 qa/public-visual/
 qa/public-screenshots/
 qa/edge-screenshots/
+
+# Raw local deployment evidence
+qa/public-*.json
+qa/performance-cdp-*.json
+qa/mobile-isolated.json
